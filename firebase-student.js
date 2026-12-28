@@ -111,7 +111,7 @@ $('sendStudentOtp')?.addEventListener('click', async () => {
     } else {
       const number = phoneE164('stuMobile');
       const verifier = makeRecaptcha('recaptcha-container', 'registration');
-      registrationConfirmation = await signInWithPhoneNumber(auth, number, verifier);
+      registrationConfirmation = await signInWithPhoneNumber(auth, number, verifier);console.log('Firebase phone OTP request succeeded.');
       $('studentOtpArea').hidden = false;
       status('studentRegStatus', 'SMS sent. Enter the six-digit code received on your phone.', 'success');
     }
