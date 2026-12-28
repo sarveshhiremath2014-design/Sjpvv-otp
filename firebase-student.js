@@ -115,9 +115,13 @@ $('sendStudentOtp')?.addEventListener('click', async () => {
       $('studentOtpArea').hidden = false;
       status('studentRegStatus', 'SMS sent. Enter the six-digit code received on your phone.', 'success');
     }
-  } catch (e) {
-    status('studentRegStatus', errorMessage(e), 'error'); resetRecaptcha('registration');
-  } finally { setBusy('sendStudentOtp', false, 'Send SMS code / verification email'); }
+} catch (e) {
+  console.error('Registration OTP error:', e.code, e.message);
+  status('studentRegStatus', errorMessage(e), 'error');
+  resetRecaptcha('registration');
+} finally {
+  setBusy('sendStudentOtp', false, 'Send SMS code / verification email');
+}
 });
 
 $('verifyStudentOtp')?.addEventListener('click', async () => {
